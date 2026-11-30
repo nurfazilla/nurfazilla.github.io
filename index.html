@@ -90,7 +90,7 @@ svg .sel{stroke:var(--hot);stroke-width:4}
 .when{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1.1;white-space:nowrap}
 .now .when{color:var(--acc)}
 .job h3{font-size:28px}
-.org{color:var(--mute);margin:2px 0 10px}
+.job .org{color:var(--mute);margin:2px 0 10px;text-align:left}
 .job p{margin:0 0 10px;max-width:46em;text-align:justify;hyphens:auto}
 .tag{display:inline-block;background:var(--hot);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;margin-left:6px;vertical-align:middle}
 /* exposure */
@@ -108,6 +108,7 @@ svg .sel{stroke:var(--hot);stroke-width:4}
 .stop[aria-selected=true] .dot{background:var(--hot);border-color:var(--hot);transform:scale(1.35)}
 .stop[aria-selected=true] .nm{opacity:1;font-weight:600}
 .stop:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.stop .inl{display:none}
 .xdet{margin-top:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 32px;align-items:start;background:rgba(0,0,0,.18);padding:26px 28px;min-height:190px}
 .xdet .big{color:var(--hot);font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(56px,8vw,104px);line-height:.85;grid-row:span 3}
 .xdet h3{font-size:clamp(24px,2.6vw,34px);animation:fin .45s ease}
@@ -179,7 +180,7 @@ footer .end{margin-top:48px;font-size:13px;opacity:.7}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 footer :focus-visible{outline-color:#fff}
 @media(max-width:900px){.sec,.head{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.tl::before,.tl::after{display:none}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.fig{height:360px}.side{align-items:flex-start;text-align:left}.btns{justify-content:flex-start}.lede{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.detail{grid-template-columns:minmax(0,1fr)}.detail .btn{justify-self:start}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.xdet{grid-template-columns:minmax(0,1fr)}.xdet .big{grid-row:auto}.posts,.fun{grid-template-columns:minmax(0,1fr)}.xrow{grid-template-columns:minmax(0,1fr)}.items li+li::before{margin:0 10px}.post.feat{grid-column:auto}}
+@media(max-width:600px){.job p{text-align:left;hyphens:manual}.fig{height:360px}.side{align-items:flex-start;text-align:left}.btns{justify-content:flex-start}.lede{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.detail{grid-template-columns:minmax(0,1fr)}.detail .btn{justify-self:start}.tl{grid-template-columns:minmax(0,1fr);row-gap:0}.tl::before{display:block;left:7px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:rgba(255,255,255,.35)}.stop{display:grid;grid-template-columns:16px 3.6em minmax(0,1fr);column-gap:14px;align-items:center;padding:12px 0;width:100%}.stop .dot{grid-column:1;grid-row:1;margin:0}.stop .yy{grid-column:2;grid-row:1;height:auto;font-size:24px;white-space:nowrap}.stop .nm{grid-column:3;grid-row:1}.stop[aria-selected=true] .yy{color:var(--hot)}.stop .inl{grid-column:2/4;margin-top:10px;padding:14px 16px;background:rgba(0,0,0,.2);font-size:15px;line-height:1.5}.stop[aria-selected=true] .inl{display:block}.inl b{display:block;font-size:17px}.inl em{display:block;font-style:normal;opacity:.8;margin:2px 0 6px;font-size:14px}.xdet{display:none}.posts,.fun{grid-template-columns:minmax(0,1fr)}.xrow{grid-template-columns:minmax(0,1fr)}.items li+li::before{margin:0 10px}.post.feat{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.strip{overflow-x:auto}.rot span,.xdet h3{animation:none}}
 </style>
 </head>
@@ -372,7 +373,7 @@ $('jobs').innerHTML = jobs.map((j, i) => `<article class="job${j.now ? ' now' : 
 /* exposure timeline */
 const tl = $('tl'), xdet = $('xdet');
 let xi = expo.length - 1, auto = true;
-tl.innerHTML = expo.map((e, i) => `<button class="stop" role="tab" type="button" data-x="${i}" aria-selected="false"><span class="yy">${esc(e.y)}</span><span class="dot"></span><span class="nm">${esc(e.n)}</span></button>`).join('');
+tl.innerHTML = expo.map((e, i) => `<button class="stop" role="tab" type="button" data-x="${i}" aria-selected="false"><span class="yy">${esc(e.y)}</span><span class="dot"></span><span class="nm">${esc(e.n)}</span><span class="inl"><b>${esc(e.t)}</b><em>${esc(e.w)}</em>${esc(e.d)}</span></button>`).join('');
 const showX = i => {
   xi = i; const e = expo[i];
   tl.querySelectorAll('.stop').forEach((b, k) => b.setAttribute('aria-selected', k === i));
@@ -382,7 +383,7 @@ const showX = i => {
 tl.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) { auto = false; showX(+b.dataset.x); } });
 tl.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; auto = false; const n = (xi + (e.key === 'ArrowRight' ? 1 : -1) + expo.length) % expo.length; showX(n); tl.querySelector(`[data-x="${n}"]`).focus(); });
 showX(xi);
-if (!still) setInterval(() => { if (auto && !document.hidden) showX((xi + 1) % expo.length); }, 5000);
+if (!still) setInterval(() => { if (auto && !document.hidden && !matchMedia('(max-width:600px)').matches) showX((xi + 1) % expo.length); }, 5000);
 
 /* expertise */
 $('xrows').innerHTML = xrows.map(([h, w, it]) => `<div class="xrow"><h3>${esc(h)}${w ? `<small>${esc(w)}</small>` : ''}</h3><ul class="items">${it.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ul></div>`).join('');
