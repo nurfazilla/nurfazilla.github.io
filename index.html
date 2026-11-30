@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nurfazilla Rahim</title>
+<meta name="description" content="Nurfazilla Rahim: policy and statistics professional working on retirement policy at the Employees Provident Fund (EPF), Malaysia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  professional personal page, calm and confident, like a pension fund's annual report
+   IDEA   a career drawn as a growth chart, the way a fund reports its own numbers
+   PICTURE stepped chart at true time scale 2009-2026, each step a role, EPF at the summit in indigo
+   COLOUR white ground, ink, deep indigo #2b2f8f for bands and the summit, coral #ff6a4d as the one warm accent
+   TYPE   Sofia Sans Condensed 800 for name and titles, Instrument Sans for text
+   LAYOUT photo strip, name with live "working on" line, full-width chart; sections as wide bands; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1020);--ink:light-dark(#1c1d2b,#ecebf5);--mute:light-dark(#5d5f72,#a9aac0);--brand:light-dark(#2b2f8f,#3a3fb0);--acc:light-dark(#3b40c4,#9aa0ff);--hot:#ff6a4d;--soft:light-dark(#f1f1fa,#191a30);--line:light-dark(#e0e0ee,#2a2b45);--step:light-dark(#8f93c9,#4a4d78);--paper:light-dark(#f7f7fc,#13142a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(40px,5.5vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--hot);transform-origin:left;transform:scaleX(0);z-index:9}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+nav a.cur{color:var(--ink);box-shadow:inset 0 -2px var(--hot)}
+.strip{overflow:hidden;border-bottom:1px solid var(--line);background:var(--soft)}
+.track{display:flex;gap:10px;width:max-content;padding:10px 0;animation:slide 120s linear infinite}
+.strip:hover .track,.strip:focus-within .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.ph{position:relative;margin:0;height:clamp(170px,22vw,250px);aspect-ratio:var(--ar);overflow:hidden;flex:none;background:#222}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .c{opacity:0;transition:opacity .45s}
+.ph:hover .c,.ph:focus-within .c,.ph.show .c{opacity:1}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:14px;font-weight:600;transform:translateY(100%);transition:transform .35s}
+.ph:hover figcaption,.ph:focus-within figcaption,.ph.show figcaption{transform:none}
+.ph button{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:pointer}
+.hero{padding-bottom:0}
+.hero h1{font-size:clamp(56px,11vw,148px);line-height:.92}
+.hero h1 span{display:block}
+.lede{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:22px}
+.lede p{margin:0;font-size:clamp(17px,1.6vw,20px);max-width:36em}
+.lede .role{font-family:"Sofia Sans Condensed",sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.role em{font-style:normal;color:var(--acc)}
+.side{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px}
+.lede .lbl{color:var(--mute);font-size:15px}
+.lede .rot{margin:0 0 14px;height:1.1em;overflow:hidden;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(34px,4vw,54px);line-height:1.1;color:var(--brand)}
+.rot span{display:block;animation:rin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rin{from{transform:translateY(100%);opacity:0}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:none;color:inherit;cursor:pointer;font-family:inherit}
+.btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;height:clamp(420px,42vw,520px);margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font-family:"Instrument Sans",sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .yr{fill:var(--mute);font-size:13px}
+svg .tt{font-weight:600}
+svg .stp{cursor:pointer;transition:opacity .25s}
+svg .stp:focus{outline:none}
+svg .dim{opacity:.55}
+svg .sel{stroke:var(--hot);stroke-width:4}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center;margin-top:18px;padding:18px 22px;background:var(--soft);border-left:6px solid var(--hot)}
+.detail h3{font-size:clamp(24px,2.6vw,32px)}
+.detail p{margin:4px 0 0;max-width:52em}
+.detail .meta{color:var(--mute);font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:3px solid var(--ink)}
+.figs div{padding:18px 18px 18px 0}
+.figs strong{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--hot)}
+.figs span{color:var(--mute);font-size:15px}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:20px 56px;border-top:1px solid var(--line)}
+.sec>h2,.head h2{font-size:clamp(34px,4vw,52px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin-bottom:34px}
+.head p{margin:0;color:var(--mute);max-width:36em}
+.job{position:relative;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 28px;padding:26px 0;border-bottom:1px solid var(--line);transition:background .4s}
+.job::before{content:"";position:absolute;left:-18px;top:26px;bottom:26px;width:4px;background:var(--hot);transform:scaleY(0);transform-origin:top;transition:transform .35s}
+.job:hover::before{transform:none}
+.job.flash{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.job:first-child{padding-top:4px}
+.job:last-child{border-bottom:0}
+.when{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1.1;white-space:nowrap}
+.now .when{color:var(--acc)}
+.job h3{font-size:28px}
+.org{color:var(--mute);margin:2px 0 10px}
+.job p{margin:0 0 10px;max-width:46em;text-align:justify;hyphens:auto}
+.tag{display:inline-block;background:var(--hot);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;margin-left:6px;vertical-align:middle}
+/* exposure */
+.dark{background:linear-gradient(135deg,#23267a,#3a2a86);color:#fff}
+.dark .head p{color:rgba(255,255,255,.85)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.tl::before{content:"";position:absolute;left:0;right:0;top:58px;height:2px;background:rgba(255,255,255,.3)}
+.tl::after{content:"";position:absolute;left:0;top:58px;height:2px;width:var(--fill,0%);background:var(--hot);transition:width .5s}
+.stop{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;align-self:start;background:none;border:0;color:#fff;text-align:left;padding:0 12px 0 0;cursor:pointer;font:inherit}
+.stop .yy{display:flex;align-items:flex-end;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(26px,2.8vw,38px);line-height:1;height:44px;opacity:.55;transition:opacity .3s,transform .3s}
+.stop .dot{display:block;flex:none;width:16px;height:16px;border-radius:50%;background:#2b2f8f;border:3px solid #fff;margin:6px 0 14px;transition:transform .3s,background .3s}
+.stop .nm{display:block;font-size:15px;line-height:1.35;opacity:.8}
+.stop:hover .yy,.stop[aria-selected=true] .yy{opacity:1}
+.stop[aria-selected=true] .yy{color:#fff}
+.stop[aria-selected=true] .dot{background:var(--hot);border-color:var(--hot);transform:scale(1.35)}
+.stop[aria-selected=true] .nm{opacity:1;font-weight:600}
+.stop:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.xdet{margin-top:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 32px;align-items:start;background:rgba(0,0,0,.18);padding:26px 28px;min-height:190px}
+.xdet .big{color:var(--hot);font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(56px,8vw,104px);line-height:.85;grid-row:span 3}
+.xdet h3{font-size:clamp(24px,2.6vw,34px);animation:fin .45s ease}
+@keyframes fin{from{opacity:0}}
+.xdet .where{margin:0;font-weight:600;opacity:.9}
+.xdet .what{margin:6px 0 0;max-width:46em;opacity:.95}
+/* expertise */
+.xrows{border-top:2px solid var(--ink)}
+.xrow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.xrow>h3{font-size:22px}
+.xrow>h3 small{display:block;font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:14px;letter-spacing:0;color:var(--mute);margin-top:4px}
+.items{display:flex;flex-wrap:wrap;gap:6px 0;margin:0;padding:0;list-style:none;font-size:clamp(17px,1.6vw,20px)}
+.items li{display:flex;align-items:center}
+.items li+li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hot);margin:0 16px}
+.items span{background:linear-gradient(var(--hot),var(--hot)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.items li:hover span{background-size:100% 2px}
+/* writing */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{min-height:40px;padding:0 16px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.post{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border:1.5px solid var(--line);text-decoration:none;transition:border-color .25s,transform .25s,box-shadow .25s;background:var(--bg)}
+.post:hover,.post:focus-visible{border-color:var(--brand);transform:translateY(-4px);box-shadow:0 10px 0 -4px color-mix(in srgb,var(--hot) 45%,transparent)}
+.post .m{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.post .m b{color:var(--acc);font-weight:600}
+.post h3{font-size:24px;line-height:1.1}
+.post p{margin:0;color:var(--mute);font-size:15px}
+.post .go{margin-top:auto;font-weight:600;font-size:14px;color:var(--acc)}
+.post.feat{grid-column:span 2;background:linear-gradient(135deg,var(--brand),#4a2f8f);border-color:var(--brand);color:#fff}
+.post.feat h3{font-size:clamp(30px,3.4vw,44px)}
+.post.feat p,.post.feat .m,.post.feat .m b,.post.feat .go{color:rgba(255,255,255,.9)}
+.post[hidden]{display:none}
+.more{margin-top:22px}
+/* fun */
+.fun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fn{margin:0;display:flex;flex-direction:column;background:var(--soft);text-decoration:none;color:inherit;transition:transform .3s}
+.fn:hover{transform:translateY(-4px)}
+.fn .art{position:relative;aspect-ratio:10/7;overflow:hidden;background:linear-gradient(135deg,#23267a,#3a2a86)}
+.fn .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fn .art img{transition:transform .5s}
+.fn:hover .art img{transform:scale(1.04)}
+.fn .art svg{position:absolute;inset:0;width:100%;height:100%}
+.pen{transition:transform .3s}
+@media(prefers-reduced-motion:no-preference){.wri:hover .pen{animation:scrib .35s ease-in-out infinite alternate}}
+@keyframes scrib{from{transform:translate(-6px,-2px)}to{transform:translate(4px,2px)}}
+.fn figcaption,.fn .cap{padding:18px 20px 20px}
+.fn h3{font-size:26px}
+.fn p{margin:6px 0 0;color:var(--mute)}
+.fn .go{display:inline-block;margin-top:10px;font-weight:600;font-size:14px;color:var(--acc)}
+/* education */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:28px 40px}
+.edu h3{font-size:24px}
+.edu p{margin:4px 0 18px;color:var(--mute)}
+.edu .g{color:var(--ink);font-weight:600}
+.thesis{border-left:4px solid var(--hot);padding:4px 0 4px 18px;font-style:italic;max-width:40em}
+.certs{list-style:none;margin:0;padding:0}
+.certs li{padding:10px 0;border-bottom:1px solid var(--line)}
+.certs small{display:block;color:var(--mute);font-size:13px}
+footer{background:#15172e;color:#fff}
+footer h2{font-size:clamp(44px,8vw,104px);line-height:.95}
+footer h2 em{font-style:normal;color:var(--hot)}
+footer .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:18px 40px;margin-top:36px}
+footer .row div{border-top:2px solid rgba(255,255,255,.35);padding-top:12px}
+footer small{display:block;font-size:13px;opacity:.75;margin-bottom:2px}
+footer a{text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere;font-weight:600}
+footer .end{margin-top:48px;font-size:13px;opacity:.7}
+.copy{background:none;border:2px solid #fff;color:#fff;font:600 14px "Instrument Sans",sans-serif;min-height:36px;padding:0 12px;margin-top:8px;cursor:pointer}
+.copy:hover{background:#fff;color:#15172e}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+footer :focus-visible{outline-color:#fff}
+@media(max-width:900px){.sec,.head{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.tl::before,.tl::after{display:none}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fig{height:600px}.side{align-items:flex-start;text-align:left}.btns{justify-content:flex-start}.lede{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.detail{grid-template-columns:minmax(0,1fr)}.detail .btn{justify-self:start}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.xdet{grid-template-columns:minmax(0,1fr)}.xdet .big{grid-row:auto}.posts,.fun{grid-template-columns:minmax(0,1fr)}.xrow{grid-template-columns:minmax(0,1fr)}.items li+li::before{margin:0 10px}.post.feat{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.strip{overflow-x:auto}.rot span,.xdet h3{animation:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav><div class="wrap"><b>Nurfazilla Rahim</b><a href="#work">Experience</a><a href="#exposure">Exposure</a><a href="#skills">Expertise</a><a href="#writing">Writing</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<div class="strip" aria-label="Photos"><div class="track" id="track"></div></div>
+
+<header class="band hero"><div class="wrap">
+  <h1><span>Nurfazilla</span><span>Rahim</span></h1>
+  <div class="lede">
+    <div>
+      <p class="role">Policy &amp; statistics professional · <em>Retirement policy at EPF</em></p>
+      <p style="margin-top:14px">Over a decade of experience in official statistics, economic research and, since 2022, retirement policy at the Employees Provident Fund (EPF). My background in statistics helps me bring a data-driven perspective to policy work.</p>
+    </div>
+    <div class="side">
+      <p class="lbl">Currently working on</p>
+      <p class="rot" id="rot"><span>Retirement policy</span></p>
+      <div class="btns">
+        <a class="btn on" href="https://www.linkedin.com/in/nurfazilla-rahim-a098465a/">LinkedIn</a>
+        <a class="btn" href="#writing">Read my writing</a>
+      </div>
+    </div>
+  </div>
+  <div class="fig" role="img" aria-label="Career timeline from 2009 to today: statistics degrees at UiTM, lecturer, Public Mutual, MCMC, and EPF since 2022"><svg id="career"></svg></div>
+  <p class="hint">Hover or tap any step on the chart to see that part of my journey.</p>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</div></header>
+
+<section class="band" style="padding-top:28px"><div class="wrap figs" id="figs"></div></section>
+
+<section class="band" id="work"><div class="wrap sec">
+  <h2>Experience</h2>
+  <div id="jobs"></div>
+</div></section>
+
+<section class="band dark" id="exposure"><div class="wrap">
+  <div class="head"><h2>International exposure</h2><p>Global and regional forums on social security, ageing and statistics. Select a stop to read about the event.</p></div>
+  <div class="tl" id="tl" role="tablist" aria-label="International exposure"></div>
+  <div class="xdet" id="xdet" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="head"><h2>Expertise</h2><p>Policy work grounded in statistics.</p></div>
+  <div class="xrows" id="xrows"></div>
+</div></section>
+
+<section class="band" id="writing" style="background:var(--paper)"><div class="wrap">
+  <div class="head"><h2>Writing</h2><p>I write on Medium about social protection, everyday economics and working with data, for a general audience.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter articles"></div>
+  <div class="posts" id="posts"></div>
+  <a class="btn more" href="https://medium.com/@nurfazilla">All articles on Medium</a>
+</div></section>
+
+<section class="band" id="education"><div class="wrap sec">
+  <h2>Education &amp; certifications</h2>
+  <div class="cols">
+    <div class="edu">
+      <h3>MSc Applied Statistics</h3>
+      <p>Universiti Teknologi MARA (UiTM), Shah Alam · 2013–2014 · <span class="g">CGPA 3.57</span></p>
+      <h3>BSc (Hons) Statistics</h3>
+      <p>Universiti Teknologi MARA (UiTM) · 2009–2013 · <span class="g">CGPA 3.45</span></p>
+      <p class="thesis">Master’s thesis: The Effects of Job Stressors on Quality of Life, a case study in Shah Alam using Structural Equation Modelling (SEM)</p>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:6px">Certifications</h3>
+      <ul class="certs" id="certs"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="fun"><div class="wrap">
+  <div class="head"><h2>Off the clock</h2><p>A little about life outside policy and spreadsheets.</p></div>
+  <div class="fun">
+    <figure class="fn trav">
+      <div class="art"><img src="img/g-aurora.jpg" alt="" style="object-position:50% 35%"><img class="c" src="img/aurora.jpg" alt="Under the northern lights" style="object-position:50% 35%"></div>
+      <figcaption><h3>Travelling</h3><p>Happiest exploring new places.</p></figcaption>
+    </figure>
+    <a class="fn wri" href="https://medium.com/@nurfazilla">
+      <div class="art"><svg viewBox="0 0 200 140" aria-hidden="true"><rect x="52" y="20" width="96" height="108" rx="6" fill="#fff"/><rect x="52" y="20" width="96" height="16" rx="6" fill="#ff6a4d"/><rect x="52" y="30" width="96" height="6" fill="#ff6a4d"/><rect x="66" y="50" width="58" height="6" rx="3" fill="#2b2f8f"/><rect x="66" y="64" width="68" height="4" rx="2" fill="#c9cbe3"/><rect x="66" y="74" width="60" height="4" rx="2" fill="#c9cbe3"/><rect x="66" y="84" width="66" height="4" rx="2" fill="#c9cbe3"/><rect x="66" y="94" width="44" height="4" rx="2" fill="#c9cbe3"/><g class="pen"><rect x="132" y="58" width="11" height="58" rx="3" transform="rotate(32 137 87)" fill="#ffd2c7"/><rect x="132" y="58" width="11" height="12" rx="3" transform="rotate(32 137 87)" fill="#ff6a4d"/><path d="M152 111l-10 7 2-12z" fill="#1c1d2b"/></g></svg></div>
+      <div class="cap"><h3>Writing</h3><p>Turning everyday economics into plain-language stories on Medium.</p><span class="go">Read my articles →</span></div>
+    </a>
+    <figure class="fn cat">
+      <div class="art"><img src="img/g-cat.jpg" alt=""><img class="c" src="img/cat.jpg" alt="My grey and white cat stretched out on the floor"></div>
+      <figcaption><h3>Cats</h3><p>A proud cat person.</p></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let’s talk retirement, <em>data</em> and policy.</h2>
+  <div class="row">
+    <div><small>Email</small><a href="mailto:nurfazilla97@yahoo.com">nurfazilla97@yahoo.com</a><br><button class="copy" id="copy" type="button">Copy email</button></div>
+    <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/nurfazilla-rahim-a098465a/">linkedin.com/in/nurfazilla-rahim</a></div>
+    <div><small>Writing</small><a href="https://medium.com/@nurfazilla">medium.com/@nurfazilla</a></div>
+    <div><small>Based in</small><span style="font-weight:600">Cyberjaya, Malaysia</span></div>
+  </div>
+  <p class="end">© 2026 Nurfazilla Rahim</p>
+</div></footer>
+
+<script>
+{
+const NOW = 2026.9;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+const roles = [
+  {a:2009,b:2013,t:'BSc Statistics',o:'UiTM',k:'s',go:'education',d:'Bachelor of Statistics (Hons) at Universiti Teknologi MARA. CGPA 3.45.'},
+  {a:2013,b:2014,t:'MSc Applied Statistics',o:'UiTM',k:'s',go:'education',d:'Master’s in Applied Statistics, UiTM Shah Alam. CGPA 3.57, with a thesis on job stressors and quality of life using Structural Equation Modelling.'},
+  {a:2014,b:2015,t:'Lecturer',o:'UiTM · INTEC',k:'w',go:'j3',d:'Taught statistics at UiTM Seremban and INTEC Education College, including assessment design and course planning.'},
+  {a:2015,b:2017,t:'Economist Statistician',o:'Public Mutual',k:'w',go:'j2',d:'Macroeconomic and capital market research, with monthly equity market reports for institutional investors.'},
+  {a:2017,b:2022.5,t:'Statistician',o:'MCMC',k:'w',go:'j1',d:'Official statistics for Malaysia’s communications sector, the country’s ITU submissions, and national surveys from design to publication.'},
+  {a:2022.5,b:NOW,t:'Deputy Manager, Policy',o:'EPF',k:'n',go:'j0',d:'Retirement policy and strategic initiatives, including National Budget inputs and social protection proposals. Led ISWC 2024 and focus group discussions.'},
+  {a:2014,b:2022.5,t:'Freelance Statistical Consultant',o:'Part-time',k:'f',go:'j4',d:'Alongside my main roles until joining EPF, I advised Master’s and PhD candidates on research design, analytical methods and interpretation of results, in collaboration with a Universiti Malaya lecturer.'}
+];
+const jobs = [
+  {w:'2022 – now',t:'Deputy Manager',o:'Employees Provident Fund (EPF)',now:1,p:[
+    'Drive the design and development of retirement policies and strategic initiatives to strengthen retirement adequacy and income security for EPF members. Translate research and member data into evidence-based policy recommendations for senior management, EXCO and Board-level decision-making, including EPF’s inputs to the National Budget and proposals on social protection.',
+    'Engage with government and regulatory bodies, including the Ministry of Finance, Bank Negara Malaysia and the Securities Commission, as well as internal legal, investment and finance teams, to align policy positions and support the development of new initiatives.',
+    'Also led key projects, including the International Social Wellbeing Conference (ISWC) 2024, EPF’s two-day international conference on ageing and retirement, as well as focus group discussions that brought ground-level insights into policy design.']},
+  {w:'2017 – 2022',t:'Statistician',o:'Malaysian Communications and Multimedia Commission (MCMC)',p:[
+    'Managed the collection, compilation, analysis and publication of official statistics for Malaysia’s communications and multimedia sector, and compiled the country’s statistical submissions to the International Telecommunication Union (ITU).',
+    'Designed and managed national surveys, including the Internet Users, Hand Phone Users, Consumer Satisfaction and Postal & Courier surveys, from questionnaire and methodology design through fieldwork guidance to publication. Established methodological documentation and maintained the statistical database supporting data requests from federal and state legislatures.']},
+  {w:'2015 – 2017',t:'Economist Statistician Executive',o:'Public Mutual Berhad',p:[
+    'Conducted macroeconomic and capital market research to support investment decisions, building statistical models and databases to monitor leading indicators of growth across regional and global economies.',
+    'Produced monthly equity market reports for institutional investors and weekly market commentaries, drawing on Bloomberg for market, earnings and economic analysis, and developed market and economic outlook content for agent and unit holder investment seminars.']},
+  {w:'2014 – 2015',t:'Lecturer',o:'INTEC Education College (2015) · UiTM Seremban Campus (2014)',p:[
+    'Delivered statistics lectures and tutorials in line with faculty syllabi, carrying a teaching load of at least 16 hours a week. Responsible for assessment design, analysis of results and reporting of student performance to programme heads, and kept course files and syllabi aligned with MQA requirements.']},
+  {w:'2014 – 2022',t:'Freelance Statistical Consultant',o:'Part-time · In collaboration with a Universiti Malaya lecturer',p:[
+    'Provided statistical consultancy to Master’s and PhD candidates, advising on research design, analytical methods and interpretation of results.']}
+];
+const expo = [
+  {y:'2018',n:'ITU ICT Indicators Workshop',t:'ITU Asia-Pacific ICT Indicators Workshop',w:'Manila, Philippines',d:'A regional workshop by the International Telecommunication Union where regulators and national statistics offices across Asia-Pacific compare how they measure ICT access and use. A hands-on exchange on the indicators behind Malaysia’s own submissions to the ITU.'},
+  {y:'2019',n:'ISI World Statistics Congress',t:'62nd ISI World Statistics Congress',w:'Kuala Lumpur, Malaysia · 18–23 August 2019',d:'The flagship congress of the International Statistical Institute and one of the largest gatherings of statisticians in the world, hosted in Kuala Lumpur, covering official statistics, data science and statistical methods.'},
+  {y:'2020',n:'WTIS',t:'World Telecommunication/ICT Indicators Symposium (WTIS-20)',w:'Online · 1–3 December 2020',d:'ITU’s main global forum on ICT statistics, bringing together ministries, regulators, operators and national statistics offices. The 17th edition moved fully online during COVID-19 under the theme “Towards an inclusive digital society”.'},
+  {y:'2023–',n:'ISWC',t:'International Social Wellbeing Conference (ISWC)',w:'Kuala Lumpur, Malaysia · Annual, 2023 to present',d:'An annual international conference on social wellbeing and social protection, co-organised by EPF. I led the project for the 2024 edition, themed “Ageing and Longevity: Towards a Meaningful Retirement”, which looked at income security, wellbeing and healthier lives in old age.'},
+  {y:'2025',n:'WSSF',t:'World Social Security Forum (WSSF 2025)',w:'KLCC, Kuala Lumpur · 29 Sept – 3 Oct 2025',d:'The International Social Security Association’s flagship forum, held every three years and co-hosted by PERKESO and EPF. Themed “Shaping Social Security for a World in Transition”, it gathered social security leaders from around the world in Kuala Lumpur.'},
+  {y:'2025',n:'ASSA Board Meeting',t:'42nd ASEAN Social Security Association (ASSA) Board Meeting',w:'Bandar Seri Begawan, Brunei · November 2025',d:'The annual meeting of ASEAN’s social security institutions, hosted by Brunei’s Employee Trust Fund (TAP) under the theme “Transformative Reforms Towards a Secure Future for All”, with good-practice sharing among member institutions.'},
+  {y:'2026',n:'Japan benchmarking',t:'Benchmarking Visit to Japan',w:'Japan · 2026',d:'A study visit to Japanese institutions to learn from the experience of one of the world’s oldest societies, and bring practical lessons back to Malaysia’s retirement policy work.'}
+];
+const photos = [
+  ['wssf2025','World Social Security Forum 2025, Kuala Lumpur',1.153],
+  ['iswc2024','ISWC 2024, Kuala Lumpur',.75],
+  ['japan2026','Benchmarking visit, Japan 2026',1.346],
+  ['isi2019','62nd ISI World Statistics Congress 2019, Kuala Lumpur',.75],
+  ['assa2025','ASSA 2025, Brunei',1.333],
+  ['itu2018','ITU Asia-Pacific ICT Indicators Workshop 2018, Manila',1.333],
+  ['japan','Japan',.75]
+];
+const focus = ['Retirement policy','Social protection','National Budget inputs','Retirement adequacy','Stakeholder engagement'];
+const xrows = [
+  ['Policy','EPF',['Retirement & pension policy','Strategic policy research','Stakeholder engagement','Programme & project leadership']],
+  ['Statistics','MCMC · Public Mutual · MSc',['Survey design','Official statistics','Regression & SEM','Multivariate analysis','Sampling']],
+  ['Tools','',['SPSS','Python','Power BI','Cognos Analytics','AI tools','Excel','PowerPoint']]
+];
+const posts = [
+  {t:'Poverty Takes More Than Money. It Takes Away What Feels Possible',d:'Sep 2026',c:'Policy & economics',s:'How poverty narrows the futures people see as possible, drawing on Debraj Ray’s ideas about aspirations.',u:'https://medium.com/@nurfazilla/poverty-takes-more-than-money-it-takes-away-what-feels-possible-26339f3af297'},
+  {t:'It’s Just Groceries, So Why Does It Feel So Expensive?',d:'Jul 2025',c:'Policy & economics',s:'What rising everyday food prices in Malaysia say about household incomes and mealtime choices.',u:'https://medium.com/@nurfazilla/its-just-groceries-so-why-does-it-feel-so-expensive-d8d37c4a2800'},
+  {t:'Social Protection Through the Lens of Economics',d:'Jul 2025',c:'Policy & economics',s:'Social protection as an economic investment that corrects market gaps and cushions the economy.',u:'https://medium.com/@nurfazilla/social-protection-through-the-lens-of-economics-16b158d221da'},
+  {t:'Six Weeks on Pension Policy: Here’s What I Learned',d:'Feb 2024',c:'Policy & economics',s:'A week-by-week recap of an international course on pension policy and management.',u:'https://medium.com/@nurfazilla/six-weeks-on-pension-policy-heres-what-i-learned-1369911986e6'},
+  {t:'Part I: Understanding the Welfare Impact of Kiva Loans',d:'Feb 2024',c:'Policy & economics',s:'',u:'https://medium.com/@nurfazilla/part-i-understanding-the-welfare-impact-of-kiva-loans-53f66d9966bd'},
+  {t:'Predicting Churn for Telco Customers: A Comprehensive Walkthrough',d:'Jan 2024',c:'Data & analytics',s:'',u:'https://medium.com/@nurfazilla/predicting-churn-for-telco-customers-a-comprehensive-walkthrough-21c1c1a4c68f'},
+  {t:'From Data to Insights: 10 Techniques for Compelling Data Narratives',d:'Aug 2023',c:'Data & analytics',s:'',u:'https://medium.com/@nurfazilla/from-data-to-insights-10-techniques-for-compelling-data-narratives-f6abae92711e'},
+  {t:'Unraveling the Threads of Financial Anxiety and Stress Among U.S. Adults',d:'Aug 2023',c:'Data & analytics',s:'',u:'https://medium.com/@nurfazilla/unraveling-the-threads-of-financial-anxiety-and-stress-among-u-s-adults-b34ad0cb7162'},
+  {t:'DBeaver Community: Navigating the Data with Ease',d:'Jun 2023',c:'Data & analytics',s:'A free database management tool for working with data.',u:'https://medium.com/@nurfazilla/unleashing-the-power-of-dbeaver-community-your-ultimate-database-management-companion-6350eac0c88'},
+  {t:'Exploring Generative AI',d:'Jun 2023',c:'Data & analytics',s:'How generative AI creates art, music and lifelike characters.',u:'https://medium.com/@nurfazilla/unleashing-creativity-exploring-the-magic-of-generative-ai-a272d10bcab9'}
+];
+const certs = [['Executive Course on Pension Policy and Management, Intermediate Level','ITCILO'],['Executive e-Learning on Pension Policy and Management','ITCILO'],['Certified Social Protection Analyst','SWRC'],['Fundamentals in Social Protection','SWRC'],['IBM Data Science Certificate','Coursera']];
+
+/* photo strip */
+const set = photos.map(([f, c, ar]) => `<figure class="ph" style="--ar:${ar}"><img src="img/g-${f}.jpg" alt=""><img class="c" src="img/${f}.jpg" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption><button type="button" aria-label="${esc(c)}"></button></figure>`).join('');
+const track = $('track');
+track.innerHTML = set + set;
+track.addEventListener('click', e => { const f = e.target.closest('.ph'); if (!f) return; const on = f.classList.contains('show'); track.querySelectorAll('.show').forEach(x => x.classList.remove('show')); if (!on) f.classList.add('show'); });
+
+/* figures */
+$('figs').innerHTML = [[Math.floor(NOW - 2014) + '+','years of working experience'],['5','organisations, from teaching to policy'],['4','national surveys delivered at MCMC'],[String(expo.length),'international forums and visits']].map(([n, l]) => `<div><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join('');
+document.querySelectorAll('#figs strong').forEach(el => {
+  const m = el.textContent.match(/^(\d+)(.*)$/); if (!m || still) return;
+  const end = +m[1], suf = m[2];
+  const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); const t0 = performance.now(); el.textContent = '0' + suf; const step = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - (1 - k) ** 3)) + suf; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  io.observe(el);
+});
+
+/* experience */
+$('jobs').innerHTML = jobs.map((j, i) => `<article class="job${j.now ? ' now' : ''}" id="j${i}"><div class="when">${esc(j.w)}</div><div><h3>${esc(j.t)}${j.now ? '<span class="tag">Current</span>' : ''}</h3><p class="org">${esc(j.o)}</p>${j.p.map(p => `<p>${esc(p)}</p>`).join('')}</div></article>`).join('');
+
+/* exposure timeline */
+const tl = $('tl'), xdet = $('xdet');
+let xi = expo.length - 1, auto = true;
+tl.innerHTML = expo.map((e, i) => `<button class="stop" role="tab" type="button" data-x="${i}" aria-selected="false"><span class="yy">${esc(e.y)}</span><span class="dot"></span><span class="nm">${esc(e.n)}</span></button>`).join('');
+const showX = i => {
+  xi = i; const e = expo[i];
+  tl.querySelectorAll('.stop').forEach((b, k) => b.setAttribute('aria-selected', k === i));
+  tl.style.setProperty('--fill', (i / (expo.length - 1) * 100) + '%');
+  xdet.innerHTML = `<span class="big">${esc(e.y.replace('–', ''))}</span><h3>${esc(e.t)}</h3><p class="where">${esc(e.w)}</p><p class="what">${esc(e.d)}</p>`;
+};
+tl.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) { auto = false; showX(+b.dataset.x); } });
+tl.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; auto = false; const n = (xi + (e.key === 'ArrowRight' ? 1 : -1) + expo.length) % expo.length; showX(n); tl.querySelector(`[data-x="${n}"]`).focus(); });
+showX(xi);
+if (!still) setInterval(() => { if (auto && !document.hidden) showX((xi + 1) % expo.length); }, 5000);
+
+/* expertise */
+$('xrows').innerHTML = xrows.map(([h, w, it]) => `<div class="xrow"><h3>${esc(h)}${w ? `<small>${esc(w)}</small>` : ''}</h3><ul class="items">${it.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ul></div>`).join('');
+
+/* writing */
+const cats = ['All', ...new Set(posts.map(p => p.c))];
+let cat = 'All';
+const renderPosts = () => {
+  $('filters').innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)} <span style="opacity:.6">${c === 'All' ? posts.length : posts.filter(p => p.c === c).length}</span></button>`).join('');
+  const list = posts.filter(p => cat === 'All' || p.c === cat);
+  $('posts').innerHTML = list.map((p, i) => `<a class="post${i === 0 ? ' feat' : ''}" href="${esc(p.u)}"><span class="m"><b>${esc(p.c)}</b><span>${esc(p.d)}</span></span><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}<span class="go">Read on Medium →</span></a>`).join('');
+};
+$('filters').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; renderPosts(); } });
+renderPosts();
+
+$('certs').innerHTML = certs.map(([c, o]) => `<li>${esc(c)}<small>${esc(o)}</small></li>`).join('');
+
+/* rotating focus */
+const rot = $('rot'); let ri = 0;
+if (!still) setInterval(() => { ri = (ri + 1) % focus.length; rot.innerHTML = `<span>${esc(focus[ri])}</span>`; }, 2400);
+
+/* copy email */
+const cp = $('copy');
+cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText('nurfazilla97@yahoo.com'); cp.textContent = 'Copied ✓'; } catch (e) { cp.textContent = 'Select the address above'; } setTimeout(() => cp.textContent = 'Copy email', 2200); });
+
+/* progress + active nav */
+const prog = $('prog');
+const links = [...document.querySelectorAll('nav a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const onScroll = () => {
+  const h = document.documentElement; prog.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+  let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('cur', i === cur));
+};
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+/* career chart */
+const s = $('career'), det = $('detail');
+let sel = roles.findIndex(r => r.k === 'n');
+const showDetail = () => {
+  const r = roles[sel], yrs = r.b >= NOW ? `${Math.floor(r.a)} – now` : `${Math.floor(r.a)} – ${Math.floor(r.b)}`;
+  det.innerHTML = `<div><span class="meta">${esc(yrs)} · ${esc(r.o)}</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div><a class="btn" href="#${r.go}" data-go="${r.go}">Read more</a>`;
+};
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight;
+  if (!W || !H) return;
+  const span = NOW - 2009;
+  if (W < 560) {
+    const rowH = (H - 8) / roles.length;
+    s.innerHTML = roles.map((r, i) => {
+      const y = 8 + i * rowH, x = (r.a - 2009) / span * W, w = Math.max(6, (r.b - r.a) / span * W);
+      const fill = r.k === 'n' ? 'var(--brand)' : r.k === 'f' ? 'var(--hot)' : r.k === 's' ? 'none' : 'var(--step)';
+      const stroke = r.k === 's' ? 'stroke="var(--ink)" stroke-width="1.5"' : '';
+      const yrs = r.b >= NOW ? `${Math.floor(r.a)}–now` : `${Math.floor(r.a)}–${Math.floor(r.b)}`;
+      return `<g class="stp${i === sel ? '' : ' dim'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.t)}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/><rect x="${x}" y="${y + rowH * .5}" width="${w}" height="${rowH * .3}" fill="${fill}" ${stroke}/><text x="0" y="${y + rowH * .38}"><tspan class="tt">${esc(r.t)}</tspan><tspan class="yr" dx="8">${esc(r.o)} · ${yrs}</tspan></text></g>`;
+    }).join('');
+    return;
+  }
+  const padB = 74, top = 40, X = v => (v - 2009) / span * W, base = H - padB;
+  const levels = [0.12, 0.26, 0.40, 0.54, 0.70, 0.92];
+  let out = '';
+  roles.forEach((r, i) => {
+    if (r.k === 'f') {
+      const xa = X(r.a), ly = base + 22;
+      out += `<g class="stp${i === sel ? '' : ' dim'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.t)}, part-time"><rect x="0" y="${base + 6}" width="${W}" height="32" fill="transparent"/><line x1="${xa}" x2="${X(r.b)}" y1="${ly}" y2="${ly}" stroke="var(--hot)" stroke-width="${i === sel ? 8 : 6}" stroke-dasharray="14 6"/><text class="tt" x="${xa - 10}" y="${ly + 5}" text-anchor="end">Part-time consulting</text></g>`;
+      return;
+    }
+    const h = (base - top) * levels[i], xa = X(r.a), xb = X(r.b);
+    const fill = r.k === 'n' ? 'var(--brand)' : r.k === 's' ? 'var(--soft)' : 'var(--step)';
+    const lx = Math.min(xb, W) - 6, ly = base - h - 26;
+    out += `<g class="stp${i === sel ? '' : ' dim'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.t)}, ${esc(r.o)}"><rect x="${xa}" y="${top - 40}" width="${xb - xa}" height="${base - top + 40}" fill="transparent"/><rect class="${i === sel ? 'sel' : ''}" x="${xa}" y="${base - h}" width="${xb - xa + .5}" height="${h}" fill="${fill}"/><text class="tt" x="${lx}" y="${ly}" text-anchor="end">${esc(r.t)}</text><text class="yr" x="${lx}" y="${ly + 17}" text-anchor="end">${esc(r.o)}</text></g>`;
+  });
+  out += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
+  for (let y = 2009; y <= 2026; y++) {
+    if (W < 900 && y % 2) continue;
+    out += `<text class="yr" x="${X(y)}" y="${base + 62}" text-anchor="${y === 2009 ? 'start' : y === 2026 ? 'end' : 'middle'}">${y}</text>`;
+  }
+  s.innerHTML = out;
+};
+const pick = i => { sel = i; showDetail(); draw(); };
+s.addEventListener('click', e => { const g = e.target.closest('[data-i]'); if (g) pick(+g.dataset.i); });
+s.addEventListener('mouseover', e => { const g = e.target.closest('[data-i]'); if (g && +g.dataset.i !== sel) pick(+g.dataset.i); });
+s.addEventListener('keydown', e => { const g = e.target.closest('[data-i]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+g.dataset.i); s.querySelector(`[data-i="${sel}"]`)?.focus(); } });
+det.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; const el = $(a.dataset.go); if (el && el.classList.contains('job')) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); } });
+showDetail();
+const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body>
+</html>
