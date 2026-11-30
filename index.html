@@ -15,9 +15,9 @@
    COLOUR white ground, ink, deep indigo #2b2f8f for bands and the summit, coral #ff6a4d as the one warm accent
    TYPE   Sofia Sans Condensed 800 for name and titles, Instrument Sans for text
    LAYOUT photo strip, name with live "working on" line, full-width chart; sections as wide bands; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1020);--ink:light-dark(#1c1d2b,#ecebf5);--mute:light-dark(#5d5f72,#a9aac0);--brand:light-dark(#2b2f8f,#3a3fb0);--acc:light-dark(#3b40c4,#9aa0ff);--hot:#ff6a4d;--soft:light-dark(#f1f1fa,#191a30);--line:light-dark(#e0e0ee,#2a2b45);--step:light-dark(#8f93c9,#4a4d78);--paper:light-dark(#f7f7fc,#13142a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c1d2b;--mute:#5d5f72;--brand:#2b2f8f;--acc:#3b40c4;--hot:#ff6a4d;--soft:#f1f1fa;--line:#e0e0ee;--step:#8f93c9;--paper:#f7f7fc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1020;--ink:#ecebf5;--mute:#a9aac0;--brand:#3a3fb0;--acc:#9aa0ff;--soft:#191a30;--line:#2a2b45;--step:#4a4d78;--paper:#13142a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1020;--ink:#ecebf5;--mute:#a9aac0;--brand:#3a3fb0;--acc:#9aa0ff;--soft:#191a30;--line:#2a2b45;--step:#4a4d78;--paper:#13142a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -179,7 +179,7 @@ footer .end{margin-top:48px;font-size:13px;opacity:.7}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 footer :focus-visible{outline-color:#fff}
 @media(max-width:900px){.sec,.head{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.tl::before,.tl::after{display:none}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.fig{height:600px}.side{align-items:flex-start;text-align:left}.btns{justify-content:flex-start}.lede{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.detail{grid-template-columns:minmax(0,1fr)}.detail .btn{justify-self:start}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.xdet{grid-template-columns:minmax(0,1fr)}.xdet .big{grid-row:auto}.posts,.fun{grid-template-columns:minmax(0,1fr)}.xrow{grid-template-columns:minmax(0,1fr)}.items li+li::before{margin:0 10px}.post.feat{grid-column:auto}}
+@media(max-width:600px){.fig{height:360px}.side{align-items:flex-start;text-align:left}.btns{justify-content:flex-start}.lede{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.detail{grid-template-columns:minmax(0,1fr)}.detail .btn{justify-self:start}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.xdet{grid-template-columns:minmax(0,1fr)}.xdet .big{grid-row:auto}.posts,.fun{grid-template-columns:minmax(0,1fr)}.xrow{grid-template-columns:minmax(0,1fr)}.items li+li::before{margin:0 10px}.post.feat{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.strip{overflow-x:auto}.rot span,.xdet h3{animation:none}}
 </style>
 </head>
@@ -289,12 +289,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const $ = id => document.getElementById(id);
 
 const roles = [
-  {a:2009,b:2013,t:'BSc Statistics',o:'UiTM',k:'s',go:'education',d:'Bachelor of Statistics (Hons) at Universiti Teknologi MARA. CGPA 3.45.'},
-  {a:2013,b:2014,t:'MSc Applied Statistics',o:'UiTM',k:'s',go:'education',d:'Master’s in Applied Statistics, UiTM Shah Alam. CGPA 3.57, with a thesis on job stressors and quality of life using Structural Equation Modelling.'},
-  {a:2014,b:2015,t:'Lecturer',o:'UiTM · INTEC',k:'w',go:'j3',d:'Taught statistics at UiTM Seremban and INTEC Education College, including assessment design and course planning.'},
-  {a:2015,b:2017,t:'Economist Statistician',o:'Public Mutual',k:'w',go:'j2',d:'Macroeconomic and capital market research, with monthly equity market reports for institutional investors.'},
-  {a:2017,b:2022.5,t:'Statistician',o:'MCMC',k:'w',go:'j1',d:'Official statistics for Malaysia’s communications sector, the country’s ITU submissions, and national surveys from design to publication.'},
-  {a:2022.5,b:NOW,t:'Deputy Manager, Policy',o:'EPF',k:'n',go:'j0',d:'Retirement policy and strategic initiatives, including National Budget inputs and social protection proposals. Led ISWC 2024 and focus group discussions.'},
+  {a:2009,b:2013,s:'BSc',t:'BSc Statistics',o:'UiTM',k:'s',go:'education',d:'Bachelor of Statistics (Hons) at Universiti Teknologi MARA. CGPA 3.45.'},
+  {a:2013,b:2014,s:'MSc',t:'MSc Applied Statistics',o:'UiTM',k:'s',go:'education',d:'Master’s in Applied Statistics, UiTM Shah Alam. CGPA 3.57, with a thesis on job stressors and quality of life using Structural Equation Modelling.'},
+  {a:2014,b:2015,s:'Lecturer',t:'Lecturer',o:'UiTM · INTEC',k:'w',go:'j3',d:'Taught statistics at UiTM Seremban and INTEC Education College, including assessment design and course planning.'},
+  {a:2015,b:2017,s:'Public Mutual',t:'Economist Statistician',o:'Public Mutual',k:'w',go:'j2',d:'Macroeconomic and capital market research, with monthly equity market reports for institutional investors.'},
+  {a:2017,b:2022.5,s:'MCMC',t:'Statistician',o:'MCMC',k:'w',go:'j1',d:'Official statistics for Malaysia’s communications sector, the country’s ITU submissions, and national surveys from design to publication.'},
+  {a:2022.5,b:NOW,s:'EPF',t:'Deputy Manager, Policy',o:'EPF',k:'n',go:'j0',d:'Retirement policy and strategic initiatives, including National Budget inputs and social protection proposals. Led ISWC 2024 and focus group discussions.'},
   {a:2014,b:2022.5,t:'Freelance Statistical Consultant',o:'Part-time',k:'f',go:'j4',d:'Alongside my main roles until joining EPF, I advised Master’s and PhD candidates on research design, analytical methods and interpretation of results, in collaboration with a Universiti Malaya lecturer.'}
 ];
 const jobs = [
@@ -430,36 +430,27 @@ const draw = () => {
   const W = s.clientWidth, H = s.clientHeight;
   if (!W || !H) return;
   const span = NOW - 2009;
-  if (W < 560) {
-    const rowH = (H - 8) / roles.length;
-    s.innerHTML = roles.map((r, i) => {
-      const y = 8 + i * rowH, x = (r.a - 2009) / span * W, w = Math.max(6, (r.b - r.a) / span * W);
-      const fill = r.k === 'n' ? 'var(--brand)' : r.k === 'f' ? 'var(--hot)' : r.k === 's' ? 'none' : 'var(--step)';
-      const stroke = r.k === 's' ? 'stroke="var(--ink)" stroke-width="1.5"' : '';
-      const yrs = r.b >= NOW ? `${Math.floor(r.a)}–now` : `${Math.floor(r.a)}–${Math.floor(r.b)}`;
-      return `<g class="stp${i === sel ? '' : ' dim'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.t)}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/><rect x="${x}" y="${y + rowH * .5}" width="${w}" height="${rowH * .3}" fill="${fill}" ${stroke}/><text x="0" y="${y + rowH * .38}"><tspan class="tt">${esc(r.t)}</tspan><tspan class="yr" dx="8">${esc(r.o)} · ${yrs}</tspan></text></g>`;
-    }).join('');
-    return;
-  }
-  const padB = 74, top = 40, X = v => (v - 2009) / span * W, base = H - padB;
+  const cm = W < 560;
+  const padB = cm ? 64 : 74, top = cm ? 24 : 40, X = v => (v - 2009) / span * W, base = H - padB;
   const levels = [0.12, 0.26, 0.40, 0.54, 0.70, 0.92];
   let out = '';
   roles.forEach((r, i) => {
     if (r.k === 'f') {
-      const xa = X(r.a), ly = base + 22;
-      out += `<g class="stp${i === sel ? '' : ' dim'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.t)}, part-time"><rect x="0" y="${base + 6}" width="${W}" height="32" fill="transparent"/><line x1="${xa}" x2="${X(r.b)}" y1="${ly}" y2="${ly}" stroke="var(--hot)" stroke-width="${i === sel ? 8 : 6}" stroke-dasharray="14 6"/><text class="tt" x="${xa - 10}" y="${ly + 5}" text-anchor="end">Part-time consulting</text></g>`;
+      const xa = X(r.a), ly = base + (cm ? 16 : 22);
+      out += `<g class="stp${i === sel ? '' : ' dim'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.t)}, part-time"><rect x="0" y="${base + 6}" width="${W}" height="32" fill="transparent"/><line x1="${xa}" x2="${X(r.b)}" y1="${ly}" y2="${ly}" stroke="var(--hot)" stroke-width="${i === sel ? 8 : 6}" stroke-dasharray="14 6"/>${cm ? '' : `<text class="tt" x="${xa - 10}" y="${ly + 5}" text-anchor="end">Part-time consulting</text>`}</g>`;
       return;
     }
     const h = (base - top) * levels[i], xa = X(r.a), xb = X(r.b);
     const fill = r.k === 'n' ? 'var(--brand)' : r.k === 's' ? 'var(--soft)' : 'var(--step)';
     const lx = Math.min(xb, W) - 6, ly = base - h - 26;
-    out += `<g class="stp${i === sel ? '' : ' dim'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.t)}, ${esc(r.o)}"><rect x="${xa}" y="${top - 40}" width="${xb - xa}" height="${base - top + 40}" fill="transparent"/><rect class="${i === sel ? 'sel' : ''}" x="${xa}" y="${base - h}" width="${xb - xa + .5}" height="${h}" fill="${fill}"/><text class="tt" x="${lx}" y="${ly}" text-anchor="end">${esc(r.t)}</text><text class="yr" x="${lx}" y="${ly + 17}" text-anchor="end">${esc(r.o)}</text></g>`;
+    out += `<g class="stp${i === sel ? '' : ' dim'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.t)}, ${esc(r.o)}"><rect x="${xa}" y="${top - 40}" width="${xb - xa}" height="${base - top + 40}" fill="transparent"/><rect class="${i === sel ? 'sel' : ''}" x="${xa}" y="${base - h}" width="${xb - xa + .5}" height="${h}" fill="${fill}"/><text class="tt" x="${lx}" y="${cm ? ly + 16 : ly}" text-anchor="end">${esc(cm ? r.s : r.t)}</text>${cm ? '' : `<text class="yr" x="${lx}" y="${ly + 17}" text-anchor="end">${esc(r.o)}</text>`}</g>`;
   });
   out += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
   for (let y = 2009; y <= 2026; y++) {
-    if (W < 900 && y % 2) continue;
+    if (cm ? (y - 2010) % 4 : (W < 900 && y % 2)) continue;
     out += `<text class="yr" x="${X(y)}" y="${base + 62}" text-anchor="${y === 2009 ? 'start' : y === 2026 ? 'end' : 'middle'}">${y}</text>`;
   }
+  if (cm) { const f = roles.find(r => r.k === 'f'); out += `<text class="yr" x="${X(f.a)}" y="${base + 38}">Part-time consulting</text>`; }
   s.innerHTML = out;
 };
 const pick = i => { sel = i; showDetail(); draw(); };
